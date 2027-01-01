@@ -9,7 +9,6 @@
 [![React 18](https://img.shields.io/badge/UI-React%2018%20%2B%20Vite%20%2B%20Tailwind-61DAFB.svg?logo=react&logoColor=black)](https://react.dev/)
 [![OR-Tools + HiGHS](https://img.shields.io/badge/solvers-OR--Tools%20GLOP%20%2B%20HiGHS-4285F4.svg)](https://developers.google.com/optimization)
 [![Tests](https://img.shields.io/badge/tests-239%20passing-2F7A4D.svg)](#running-the-tests)
-[![Paper](https://img.shields.io/badge/paper-IEEE%20Access%20(submitted)-00629B.svg)](#research-paper)
 
 **Every plan comes from an exact linear program that two independent solvers must agree on.**
 Live disruption reports go in; verified, cited road-and-rail mitigation plans come out.
@@ -23,7 +22,7 @@ Live disruption reports go in; verified, cited road-and-rail mitigation plans co
 ## Contents
 
 - [What it does](#what-it-does)
-- [Research paper](#research-paper)
+- [Research questions](#research-questions)
 - [Key results](#key-results)
 - [Screenshots](#screenshots)
 - [How it works](#how-it-works)
@@ -37,8 +36,6 @@ Live disruption reports go in; verified, cited road-and-rail mitigation plans co
 - [Repository layout](#repository-layout)
 - [Limitations](#limitations)
 - [Documentation](#documentation)
-- [Citation](#citation)
-- [Authors](#authors)
 
 ---
 
@@ -65,13 +62,9 @@ Three operator tools sit on the same verified solver:
 
 ---
 
-## Research paper
+## Research questions
 
-> **Verified Supply Chain Disruption Response: Carbon-Aware Routing, Retrieval Control, and Contingency Resilience**
-> Ishaan Snehal Parikh, Abhiram K, Mohammed Aman Jukaku, Kasvi Gupta, Avishkar More, Pratiba D, K. N. Subramanya
-> RV College of Engineering, Bengaluru. Manuscript submitted to *IEEE Access*, 2026.
-
-The paper uses this codebase to ask four research questions, each answered against the same exact, dual-solved plan:
+The evaluation asks four questions, each answered against the same exact, dual-solved plan:
 
 | | Question |
 |---|---|
@@ -86,7 +79,7 @@ Because the planner is exact and every plan is checked by two solvers, the effec
 
 ## Key results
 
-All numbers below are from the paper. Synthetic cases are generated from fixed seeds; the Cyclone Michaung replay uses real PortWatch vessel calls.
+Synthetic cases are generated from fixed seeds; the Cyclone Michaung replay uses real PortWatch vessel calls.
 
 **Verified core.** Across 347 single-event cases on three networks, both solvers returned the same objective every time, no plan breached a check, and reruns reproduced the plan exactly. Across 210,036 hindsight solves the largest relative gap between OR-Tools and HiGHS was 1.03 × 10⁻¹⁵. All 17 adversarial inputs (prompt injection, false entities, poisoned and stale playbooks, corrupt records) were caught, and a mutation harness detected all 12 injected plan faults.
 
@@ -281,7 +274,7 @@ Everything is optional. Copy `.env.example` to `.env` and set only what you need
 | `GROQ_API_KEY` / `GEMINI_API_KEY` / `OPENAI_API_KEY` | unset | LLM briefings and copilot; without a key the deterministic template path is used |
 | `OLLAMA_HOST` | unset | Local open-weight models, e.g. `http://localhost:11434` |
 | `ASCI_NLI_ENABLED` | `1` | DeBERTa-v3 sentence entailment (falls back to the lexical checker if the model is not installed) |
-| `ASCI_OFFLINE` | `0` | `1` forces offline components (hashed encoder, lexical grader) as used in the paper's retrieval studies |
+| `ASCI_OFFLINE` | `0` | `1` forces offline components (hashed encoder, lexical grader) as used in the retrieval studies |
 | `ASCI_LIVE_POLL_INTERVAL_SECONDS` | `0` | Background feed polling interval; `0` means manual **Sync feeds** only |
 | `TOMTOM_API_KEY` | unset | Optional live highway traffic speeds |
 | `ASCI_API_KEY` / `ASCI_CORS_ORIGINS` | unset | Deployment gate (shared `X-API-Key`) and allowed browser origins |
@@ -398,7 +391,7 @@ Agentic-RAG-Supply-Chain-Disruption-Intelligence-for-Indian-Automotive-Logistics
 
 ## Limitations
 
-These are drawn from the paper and should be read before using any number:
+Read these before using any number:
 
 - **Simulated outcomes.** Apart from the Cyclone Michaung replay, evaluation cases are seeded synthetic events, and regret is computed with the same linear program that produces plans, not from observed economic outcomes. The real-data replay covers one cyclone at two ports.
 - **Offline retrieval in the studies.** The retrieval results use a hashed encoder, a lexical grader and a lexical entailment checker. The copilot audit's claims come from the deterministic template path; a live language model may make subtler errors.
@@ -424,38 +417,4 @@ These are drawn from the paper and should be read before using any number:
 | [`docs/PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md) | State invariants and store contracts |
 | [`adaptive_supply_chain_intelligence_prd.md`](adaptive_supply_chain_intelligence_prd.md) | The product requirements document |
 
----
-
-## Citation
-
-If you use this code or its results, please cite:
-
-```bibtex
-@article{parikh2026verified,
-  title   = {Verified Supply Chain Disruption Response: Carbon-Aware Routing,
-             Retrieval Control, and Contingency Resilience},
-  author  = {Parikh, Ishaan Snehal and K, Abhiram and Jukaku, Mohammed Aman and
-             Gupta, Kasvi and More, Avishkar and D, Pratiba and Subramanya, K. N.},
-  journal = {IEEE Access},
-  note    = {Manuscript submitted},
-  year    = {2026}
-}
-```
-
----
-
-## Authors
-
-| Name | Affiliation |
-|---|---|
-| **Ishaan Snehal Parikh** (corresponding, ishaansnehalp.cs24@rvce.edu.in) | Dept. of Computer Science and Engineering, RV College of Engineering |
-| **Abhiram K** | Dept. of Information Science and Engineering, RV College of Engineering |
-| **Mohammed Aman Jukaku** | Dept. of Information Science and Engineering, RV College of Engineering |
-| **Kasvi Gupta** | Dept. of Computer Science and Engineering, RV College of Engineering |
-| **Avishkar More** | Dept. of CSE (Cyber Security), RV College of Engineering |
-| **Pratiba D** (Associate Professor) | Dept. of Computer Science and Engineering, RV College of Engineering |
-| **K. N. Subramanya** (Principal) | Dept. of Industrial Engineering and Management, RV College of Engineering |
-
-The authors thank the Department of Computer Science and Engineering, RV College of Engineering, Bengaluru, for compute and advising support.
-
-Data sources: [IMF PortWatch](https://portwatch.imf.org), [GDACS](https://www.gdacs.org), [GDELT](https://www.gdeltproject.org), [Open-Meteo](https://open-meteo.com), [OpenStreetMap](https://www.openstreetmap.org) and [OSRM](https://project-osrm.org), and the ECB reference rate via [Frankfurter](https://www.frankfurter.app). See *Records → Data sources* in the app for all 21 citations.
+**Data sources:** [IMF PortWatch](https://portwatch.imf.org), [GDACS](https://www.gdacs.org), [GDELT](https://www.gdeltproject.org), [Open-Meteo](https://open-meteo.com), [OpenStreetMap](https://www.openstreetmap.org) and [OSRM](https://project-osrm.org), and the ECB reference rate via [Frankfurter](https://www.frankfurter.app). See *Records → Data sources* in the app for all 21 citations.
